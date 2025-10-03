@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="welcome" id="welcomeMessage"></div>
+        <div class="profile-info">
+            <div class="profile-row">
+                <div class="profile-item">
+                    <div class="profile-label">Full Name</div>
+                    <div class="profile-value" id="profileFullName"></div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">Email</div>
+                    <div class="profile-value" id="profileEmail"></div>
+                </div>
+            </div>
+
+            <div class="profile-row">
+                <div class="profile-item">
+                    <div class="profile-label">Username</div>
+                    <div class="profile-value" id="profileUsername"></div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">Age</div>
+                    <div class="profile-value" id="profileAge"></div>
+                </div>
+            </div>
+
+            <div class="profile-row last-row">
+                <div class="profile-item">
+                    <div class="profile-label">Gender</div>
+                    <div class="profile-value" id="profileGender"></div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">Address</div>
+                    <div class="profile-value" id="profileAddress"></div>
+                </div>
+            </div>
+        </div>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+        const currentUserIndex = sessionStorage.getItem('currentUser');  // Fixed: No extra space in key
+
+        if (currentUserIndex === null) {
+            window.location.href = 'login.html';
+        } else {
+            const accounts = JSON.parse(sessionStorage.getItem('accounts')) || [];
+            const user = accounts[currentUserIndex];
+
+            if (user) {
+                document.getElementById('welcomeMessage').textContent = `Welcome, ${user.fullName}!`;
+                document.getElementById('profileFullName').textContent = user.fullName;
+                document.getElementById('profileEmail').textContent = user.email;
+                document.getElementById('profileUsername').textContent = user.username;
+                document.getElementById('profileAge').textContent = user.age;
+                document.getElementById('profileGender').textContent = user.gender;
+                document.getElementById('profileAddress').textContent = user.address;
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function logout() {
+            // Clear currentUser  from sessionStorage
+            sessionStorage.removeItem('currentUser');  // Fixed: No extra space in key
+            
+            // Redirect to login page
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
